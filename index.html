@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aminikah Tech | Flutter &amp; Mobile App Development Company</title>
+<meta name="description" content="Aminikah Tech builds modern, user-friendly, high-performance mobile apps. Flutter app development for Android and iOS, UI/UX design, Firebase and REST API integration, store publishing and ongoing support.">
+<meta name="keywords" content="Aminikah Tech, Flutter app development, mobile app development, Android, iOS, UI/UX design, Figma to Flutter, Firebase, REST API">
+<meta name="theme-color" content="#071330">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aminikah Tech | Building Digital Experiences That Matter">
+<meta property="og:description" content="Mobile app development and software solutions: Flutter, UI/UX, Firebase, REST APIs, publishing and support.">
+<meta property="og:site_name" content="Aminikah Tech">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M18 46 32 16l14 30M24 37h16' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --navy-950:#050d24;--navy-900:#071330;--navy-800:#0c1d47;--navy-700:#13295f;
+  --blue-600:#2563eb;--blue-500:#3b82f6;--blue-400:#60a5fa;--cyan:#38bdf8;
+  --ink:#0b1b3f;--body:#475675;--muted:#6b7a99;
+  --bg:#ffffff;--bg-soft:#f4f7fd;--line:#e3e9f5;
+  --radius:18px;--shadow:0 18px 45px -22px rgba(11,27,63,.35);
+  --font-head:"Plus Jakarta Sans","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font-body);color:var(--body);background:var(--bg);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--font-head);color:var(--ink);line-height:1.15;margin:0;letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+ul{list-style:none;margin:0;padding:0}
+svg{display:block}
+.icon{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.container{width:100%;max-width:1180px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:var(--ink);padding:10px 16px;border-radius:8px;z-index:200}
+.skip:focus{left:12px}
+:focus-visible{outline:3px solid var(--blue-400);outline-offset:3px;border-radius:6px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;padding:14px 26px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s,border-color .25s}
+.btn .icon{width:18px;height:18px;transition:transform .25s}
+.btn:hover .icon{transform:translateX(4px)}
+.btn-primary{background:linear-gradient(135deg,var(--blue-600),var(--blue-500));color:#fff;box-shadow:0 12px 28px -10px rgba(37,99,235,.7)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 34px -10px rgba(37,99,235,.8)}
+.btn-ghost{color:#fff;border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.04)}
+.btn-ghost:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.5);transform:translateY(-2px)}
+
+/* Nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:100;transition:background .3s,box-shadow .3s,backdrop-filter .3s}
+.nav.scrolled{background:rgba(7,19,48,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:74px}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;font-family:var(--font-head);font-weight:800;font-size:19px;letter-spacing:-.01em}
+.brand-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--blue-600),var(--cyan));display:grid;place-items:center;box-shadow:0 8px 20px -8px rgba(56,189,248,.8)}
+.brand-mark svg{width:20px;height:20px;stroke:#fff;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.brand span span{color:var(--blue-400)}
+.nav-links{display:flex;align-items:center;gap:6px}
+.nav-links a{color:rgba(255,255,255,.78);font-size:14.5px;font-weight:500;padding:9px 14px;border-radius:999px;transition:color .2s,background .2s}
+.nav-links a:hover,.nav-links a.active{color:#fff;background:rgba(255,255,255,.09)}
+.nav-links .btn{padding:10px 20px;margin-left:10px;color:#fff}
+.nav-links .btn:hover{background:linear-gradient(135deg,var(--blue-600),var(--blue-500))}
+.nav-toggle{display:none;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);cursor:pointer;position:relative}
+.nav-toggle span{position:absolute;left:12px;right:12px;height:2px;background:#fff;border-radius:2px;transition:transform .3s,opacity .3s,top .3s}
+.nav-toggle span:nth-child(1){top:15px}.nav-toggle span:nth-child(2){top:21px}.nav-toggle span:nth-child(3){top:27px}
+.nav.open .nav-toggle span:nth-child(1){top:21px;transform:rotate(45deg)}
+.nav.open .nav-toggle span:nth-child(2){opacity:0}
+.nav.open .nav-toggle span:nth-child(3){top:21px;transform:rotate(-45deg)}
+
+/* Hero */
+.hero{position:relative;background:radial-gradient(1100px 600px at 85% 10%,rgba(37,99,235,.38),transparent 60%),radial-gradient(700px 500px at 0% 90%,rgba(56,189,248,.16),transparent 60%),linear-gradient(180deg,var(--navy-950),var(--navy-900) 60%,var(--navy-800));color:#fff;padding:150px 0 110px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 60% 30%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 60% 30%,#000 10%,transparent 70%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-600)}
+.eyebrow::before{content:"";width:26px;height:2px;background:currentColor;border-radius:2px}
+.hero .eyebrow{color:var(--blue-400);background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.25);padding:8px 16px;border-radius:999px;letter-spacing:.06em}
+.hero .eyebrow::before{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px rgba(56,189,248,.2)}
+.hero h1{color:#fff;font-size:clamp(2.4rem,5.4vw,4.1rem);font-weight:800;margin:24px 0 22px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--blue-400),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(1rem,1.5vw,1.15rem);color:rgba(255,255,255,.74);max-width:560px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:44px;color:rgba(255,255,255,.62);font-size:14px}
+.hero-tags li{display:flex;align-items:center;gap:8px}
+.hero-tags .icon{width:17px;height:17px;color:var(--cyan)}
+
+/* Hero illustration */
+.hero-art{position:relative;height:540px;display:grid;place-items:center}
+.glow{position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.55),transparent 65%);filter:blur(20px)}
+.phone{position:relative;width:250px;height:510px;border-radius:40px;background:#0a1535;border:1px solid rgba(255,255,255,.16);padding:11px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),inset 0 0 0 2px rgba(255,255,255,.04);animation:float 7s ease-in-out infinite}
+.phone::before{content:"";position:absolute;top:19px;left:50%;transform:translateX(-50%);width:74px;height:20px;border-radius:12px;background:#050d24;z-index:2}
+.screen{height:100%;border-radius:30px;background:linear-gradient(180deg,#f7faff,#e9f0fd);padding:46px 16px 16px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.s-row{display:flex;align-items:center;justify-content:space-between}
+.s-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--blue-600),var(--cyan))}
+.s-line{height:8px;border-radius:6px;background:#cfdaf1}
+.s-hero{border-radius:18px;padding:16px;background:linear-gradient(135deg,var(--blue-600),#1e40af);color:#fff;box-shadow:0 14px 24px -14px rgba(37,99,235,.9)}
+.s-hero small{font-size:10px;opacity:.75;letter-spacing:.05em;text-transform:uppercase}
+.s-hero b{display:block;font-family:var(--font-head);font-size:22px;margin:2px 0 12px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:44px}
+.bars i{flex:1;border-radius:4px 4px 2px 2px;background:rgba(255,255,255,.35);transform-origin:bottom;animation:grow 1.2s ease-out both}
+.bars i:nth-child(1){height:40%}.bars i:nth-child(2){height:65%;animation-delay:.1s}.bars i:nth-child(3){height:50%;animation-delay:.2s}.bars i:nth-child(4){height:85%;animation-delay:.3s;background:#fff}.bars i:nth-child(5){height:60%;animation-delay:.4s}.bars i:nth-child(6){height:75%;animation-delay:.5s}
+.s-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.s-tile{background:#fff;border-radius:14px;padding:12px;box-shadow:0 8px 16px -12px rgba(11,27,63,.4);display:grid;gap:8px}
+.s-dot{width:26px;height:26px;border-radius:9px;background:#dbe7ff}
+.s-tile:nth-child(2) .s-dot{background:#cff1ff}
+.s-list{background:#fff;border-radius:14px;padding:12px;display:grid;gap:11px;box-shadow:0 8px 16px -12px rgba(11,27,63,.4)}
+.s-item{display:flex;align-items:center;gap:10px}
+.s-item .s-dot{flex:none}
+.s-item div{flex:1;display:grid;gap:5px}
+.chip{position:absolute;display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:13.5px;font-weight:600;box-shadow:0 18px 30px -18px rgba(0,0,0,.7);animation:float 6s ease-in-out infinite}
+.chip .icon{width:18px;height:18px;color:var(--cyan)}
+.chip-1{top:70px;left:0;animation-delay:-1s}
+.chip-2{top:215px;right:-6px;animation-delay:-3s}
+.chip-3{bottom:120px;left:-4px;animation-delay:-2s}
+.code{position:absolute;bottom:26px;right:0;width:210px;padding:14px 16px;border-radius:14px;background:rgba(5,13,36,.85);border:1px solid rgba(255,255,255,.14);font:500 11.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#9fb4dc;box-shadow:0 22px 40px -20px rgba(0,0,0,.8);animation:float 8s ease-in-out infinite;animation-delay:-4s}
+.code .k{color:#7dd3fc}.code .t{color:#93c5fd}.code .s{color:#86efac}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+
+/* Sections */
+section{padding:104px 0}
+.soft{background:var(--bg-soft)}
+.head{max-width:680px;margin-bottom:56px}
+.head.center{margin-left:auto;margin-right:auto;text-align:center}
+.head h2{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800;margin:14px 0 16px}
+.head p{font-size:1.05rem}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.about-copy h2{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800;margin:14px 0 20px}
+.about-copy p+p{margin-top:16px}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pillar{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:transform .3s,box-shadow .3s,border-color .3s}
+.pillar:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#c9d8f7}
+.pillar:nth-child(even){transform:translateY(22px)}
+.pillar:nth-child(even):hover{transform:translateY(16px)}
+.pillar h3{font-size:1.05rem;margin:16px 0 8px}
+.pillar p{font-size:.94rem}
+.ico{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#e6efff,#d5e4ff);color:var(--blue-600);transition:background .3s,color .3s,transform .3s}
+
+/* Services */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
+.card::after{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--blue-600),var(--cyan));transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.card:hover{transform:translateY(-8px);box-shadow:var(--shadow);border-color:#c9d8f7}
+.card:hover::after{transform:scaleX(1)}
+.card:hover .ico{background:linear-gradient(135deg,var(--blue-600),var(--blue-500));color:#fff;transform:rotate(-6deg) scale(1.05)}
+.card h3{font-size:1.12rem;margin:20px 0 10px}
+.card p{font-size:.95rem}
+
+/* Expertise */
+.expertise{background:linear-gradient(180deg,var(--navy-900),var(--navy-950));color:rgba(255,255,255,.72);position:relative;overflow:hidden}
+.expertise::before{content:"";position:absolute;width:700px;height:700px;right:-250px;top:-250px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,.35),transparent 65%)}
+.expertise .container{position:relative}
+.expertise h2{color:#fff}
+.expertise .eyebrow{color:var(--blue-400)}
+.tech{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tech li{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:26px 24px;transition:transform .3s,background .3s,border-color .3s}
+.tech li:hover{transform:translateY(-6px);background:rgba(59,130,246,.12);border-color:rgba(96,165,250,.5)}
+.tech .ico{background:rgba(96,165,250,.14);color:var(--blue-400)}
+.tech h3{color:#fff;font-size:1.08rem;margin:18px 0 8px}
+.tech p{font-size:.92rem}
+.tech li.wide{grid-column:span 2;display:flex;gap:20px;align-items:flex-start}
+.tech li.wide h3{margin-top:2px}
+.tech li.wide .ico{flex:none}
+
+/* Why */
+.why-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+.why-grid .head{margin-bottom:28px;position:sticky;top:110px}
+.why-list{display:grid;gap:16px}
+.why-list li{display:flex;gap:22px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;transition:transform .3s,box-shadow .3s,border-color .3s}
+.why-list li:hover{transform:translateX(8px);box-shadow:var(--shadow);border-color:#c9d8f7}
+.num{flex:none;font-family:var(--font-head);font-weight:800;font-size:1.5rem;line-height:1;background:linear-gradient(135deg,var(--blue-600),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;padding-top:3px;min-width:38px}
+.why-list h3{font-size:1.1rem;margin-bottom:6px}
+.why-list p{font-size:.96rem}
+
+/* Work */
+.work{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.project{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:transform .35s,box-shadow .35s}
+.project:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+.shot{height:270px;position:relative;display:grid;place-items:end center;overflow:hidden;background:linear-gradient(135deg,var(--a,#1d4ed8),var(--b,#0c1d47))}
+.shot::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.1);top:-90px;right:-70px}
+.mini{position:relative;width:158px;height:232px;border-radius:26px 26px 0 0;background:#0a1535;padding:8px 8px 0;transform:translateY(22px);transition:transform .45s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px -10px rgba(0,0,0,.5)}
+.project:hover .mini{transform:translateY(4px)}
+.mini-screen{height:100%;border-radius:19px 19px 0 0;background:#f5f8ff;padding:16px 11px 0;display:grid;gap:8px;align-content:start}
+.m-head{height:9px;width:55%;border-radius:5px;background:#b9c9ea}
+.m-banner{height:58px;border-radius:11px;background:linear-gradient(135deg,var(--a,#1d4ed8),var(--c,#38bdf8))}
+.m-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.m-grid i,.m-rows i{display:block;border-radius:9px;background:#fff;box-shadow:0 4px 10px -6px rgba(11,27,63,.4)}
+.m-grid i{height:50px}
+.m-rows{display:grid;gap:7px}
+.m-rows i{height:26px}
+.m-chat{display:grid;gap:7px}
+.m-chat i{display:block;height:20px;border-radius:10px 10px 10px 3px;background:#fff;width:72%;box-shadow:0 4px 10px -6px rgba(11,27,63,.4)}
+.m-chat i:nth-child(even){justify-self:end;width:58%;border-radius:10px 10px 3px 10px;background:var(--a,#1d4ed8)}
+.m-ring{width:78px;height:78px;border-radius:50%;margin:4px auto;background:conic-gradient(var(--a,#1d4ed8) 0 68%,#dbe5f8 0);display:grid;place-items:center}
+.m-ring::after{content:"";width:54px;height:54px;border-radius:50%;background:#f5f8ff}
+.project-body{padding:24px 26px 28px}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--blue-600);background:#e8f0ff;padding:5px 12px;border-radius:999px}
+.project h3{font-size:1.15rem;margin:14px 0 8px}
+.project p{font-size:.95rem}
+.work-note{margin-top:40px;text-align:center;font-size:.98rem}
+.work-note a{color:var(--blue-600);font-weight:600;border-bottom:1px solid transparent;transition:border-color .2s}
+.work-note a:hover{border-color:currentColor}
+
+/* Contact */
+.contact{padding-top:0}
+.contact-box{position:relative;border-radius:30px;padding:68px 56px;background:radial-gradient(600px 300px at 90% 0%,rgba(56,189,248,.3),transparent 70%),linear-gradient(135deg,var(--navy-800),var(--navy-950));color:rgba(255,255,255,.75);overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.contact-box h2{color:#fff;font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800;margin:14px 0 16px}
+.contact-box .eyebrow{color:var(--blue-400)}
+.mails{display:grid;gap:16px}
+.mail{display:flex;align-items:center;gap:18px;padding:20px 22px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff;transition:transform .3s,background .3s,border-color .3s}
+.mail:hover{transform:translateY(-4px);background:rgba(59,130,246,.18);border-color:rgba(96,165,250,.6)}
+.mail .ico{flex:none;background:rgba(96,165,250,.16);color:var(--blue-400)}
+.mail small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.mail b{font-weight:600;font-size:1rem;word-break:break-all}
+.mail>.icon{margin-left:auto;flex:none;width:20px;height:20px;color:rgba(255,255,255,.5);transition:transform .3s,color .3s}
+.mail:hover>.icon{transform:translate(3px,-3px);color:#fff}
+
+/* Footer */
+footer{background:var(--navy-950);color:rgba(255,255,255,.6);padding:68px 0 0;font-size:.95rem}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:44px;padding-bottom:52px}
+.foot p{margin-top:18px;max-width:320px}
+.foot h3{color:#fff;font-size:.86rem;letter-spacing:.09em;text-transform:uppercase;font-family:var(--font-body);font-weight:600;margin-bottom:18px}
+.foot li+li{margin-top:10px}
+.foot a{transition:color .2s}
+.foot li a:hover{color:#fff}
+.foot li a{word-break:break-word}
+.copy{border-top:1px solid rgba(255,255,255,.09);padding:24px 0;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-size:.88rem}
+
+/* Reveal */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* Responsive */
+@media (max-width:1020px){
+  .hero-grid,.about-grid,.why-grid,.contact-box{grid-template-columns:1fr}
+  .hero{padding:130px 0 80px}
+  .hero-art{height:520px;max-width:440px;margin:0 auto;width:100%}
+  .cards,.work{grid-template-columns:repeat(2,1fr)}
+  .tech{grid-template-columns:repeat(2,1fr)}
+  .why-grid{gap:20px}.why-grid .head{position:static}
+  .foot{grid-template-columns:1fr 1fr}
+  .contact-box{padding:52px 36px}
+  section{padding:84px 0}
+}
+@media (max-width:860px){
+  .nav-toggle{display:block}
+  .nav-links{position:absolute;top:74px;left:16px;right:16px;flex-direction:column;align-items:stretch;gap:4px;padding:14px;border-radius:20px;background:rgba(7,19,48,.97);border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 60px -20px rgba(0,0,0,.7);opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .25s,transform .25s,visibility .25s}
+  .nav.open .nav-links{opacity:1;visibility:visible;transform:none}
+  .nav-links a{padding:13px 16px;border-radius:12px}
+  .nav-links .btn{margin:8px 0 0;justify-content:center}
+}
+@media (max-width:640px){
+  .container{padding:0 20px}
+  section{padding:68px 0}
+  .head{margin-bottom:40px}
+  .cards,.work,.tech,.pillars,.foot{grid-template-columns:1fr}
+  .tech li.wide{grid-column:auto}
+  .pillar:nth-child(even),.pillar:nth-child(even):hover{transform:none}
+  .hero-cta .btn{flex:1 1 auto;justify-content:center;white-space:nowrap}
+  .hero-art{height:470px}
+  .phone{width:220px;height:450px}
+  .chip{font-size:12px;padding:9px 12px}
+  .chip-2{right:0}.code{width:180px;font-size:10.5px;bottom:8px}
+  .contact-box{padding:40px 22px;border-radius:24px}
+  .mail{padding:16px;gap:14px}
+  .mail>.icon{display:none}
+  .why-list li{padding:22px 20px;gap:14px}
+  .why-list li:hover{transform:none}
+  .foot{gap:34px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="m12 19 7-7 3 3-7 7-3-3Z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5Z"/><path d="m2 2 7.6 7.6"/><circle cx="11" cy="11" r="2"/></symbol>
+  <symbol id="i-figma" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/><path d="m14 11 3 3 3-3"/></symbol>
+  <symbol id="i-api" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-1.7.7-3 1.7-4 .3 1.5 1 2.3 2 2.6C10.2 9.5 10.8 5.5 12 3Z"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><rect x="8" y="7" width="8" height="12" rx="4"/><path d="M9.5 7a2.5 2.5 0 0 1 5 0M4 13h4M16 13h4M5 7l3.2 2.5M19 7l-3.2 2.5M5 20l3.3-2.8M19 20l-3.3-2.8"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M14 4c3-1.5 6-1 6-1s.5 3-1 6c-1.5 3-5 6-8 7l-3-3c1-3 3-7.5 6-9Z"/><circle cx="15" cy="9" r="1.5"/><path d="M8 13 4.5 13.500 7 10M11 16l-.5 3.5L14 17M5 19l2-2"/></symbol>
+  <symbol id="i-life" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="m5.7 5.7 3.8 3.8M14.5 14.5l3.8 3.8M18.3 5.7l-3.8 3.8M9.5 14.5l-3.8 3.8"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.500 3 8 7.5 9.5 4.5-1.500 7.5-5 7.5-9.500V6L12 3Z"/><path d="m9 12 2.2 2.2L15 10.5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.500-7.5-10A4.3 4.3 0 0 1 12 7.5 4.3 4.3 0 0 1 19.5 10c0 5.500-7.5 10-7.5 10Z"/></symbol>
+  <symbol id="i-flutter" viewBox="0 0 24 24"><path d="M14 3 4.5 12.500l3 3L20 3h-6Z"/><path d="m14 12-5.5 5.500L12 21h6l-5-4.500 5-4.500h-4Z"/></symbol>
+  <symbol id="i-dart" viewBox="0 0 24 24"><path d="M6 6 14 3l7 7v8h-3L6 6Z"/><path d="M6 6 3 14l7 7h8"/><path d="M6 6v9l3 3h9"/></symbol>
+  <symbol id="i-android" viewBox="0 0 24 24"><path d="M5 17a7 7 0 0 1 14 0H5Z"/><path d="m7.5 6 1.7 3M16.5 6l-1.7 3"/><circle cx="9.5" cy="13.5" r=".6"/><circle cx="14.5" cy="13.5" r=".6"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.5 12.500c0-2.200 1.8-3.200 1.9-3.300-1-1.500-2.600-1.700-3.200-1.700-1.400-.1-2.600.8-3.300.8-.7 0-1.700-.8-2.900-.8C7.5 7.5 5 9 5 12.800c0 3.700 2.600 8.200 4.500 8.200 1 0 1.500-.7 2.800-.7s1.700.7 2.800.7c1.500 0 3-2.600 3.700-4.500-1.300-.5-2.300-2-2.300-4Z"/><path d="M14.7 3c.1 1.300-.9 2.700-2.300 3"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="M12 8.5 13.300 10.700 15.5 12l-2.200 1.300L12 15.500l-1.300-2.200L8.5 12l2.200-1.300L12 8.500Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5.3a3.5 3.5 0 0 1 0 6.400M18 14.500a6.500 6.500 0 0 1 3.500 5.500"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#home" aria-label="Aminikah Tech home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 12 4l7 15M8 14.5h8"/></svg></span>
+      <span>Aminikah <span>Tech</span></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#why">Why Us</a>
+      <a href="#work">Work</a>
+      <a class="btn btn-primary" href="#contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HOME -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow reveal">Mobile App Development &amp; Software Solutions</span>
+      <h1 class="reveal" style="--d:.08s">Building Digital Experiences <em>That Matter</em></h1>
+      <p class="lead reveal" style="--d:.16s">Aminikah Tech builds modern, user-friendly and high-performance mobile applications. We help businesses and individuals turn their ideas into reliable digital products through innovative technology and creative solutions.</p>
+      <div class="hero-cta reveal" style="--d:.24s">
+        <a class="btn btn-primary" href="#contact">Start Your Project <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="#services">Explore Services</a>
+      </div>
+      <ul class="hero-tags reveal" style="--d:.32s">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Android &amp; iOS from one codebase</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Design to store launch</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Ongoing support</li>
+      </ul>
+    </div>
+
+    <div class="hero-art reveal" style="--d:.2s" aria-hidden="true">
+      <div class="glow"></div>
+      <div class="phone">
+        <div class="screen">
+          <div class="s-row"><div style="display:grid;gap:6px"><div class="s-line" style="width:54px"></div><div class="s-line" style="width:92px;height:11px;background:#9fb3dc"></div></div><div class="s-avatar"></div></div>
+          <div class="s-hero"><small>This week</small><b>+ 24.8%</b><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="s-tiles">
+            <div class="s-tile"><div class="s-dot"></div><div class="s-line" style="width:70%"></div><div class="s-line" style="width:45%"></div></div>
+            <div class="s-tile"><div class="s-dot"></div><div class="s-line" style="width:60%"></div><div class="s-line" style="width:80%"></div></div>
+          </div>
+          <div class="s-list">
+            <div class="s-item"><div class="s-dot"></div><div><div class="s-line" style="width:75%"></div><div class="s-line" style="width:45%"></div></div></div>
+            <div class="s-item"><div class="s-dot"></div><div><div class="s-line" style="width:60%"></div><div class="s-line" style="width:35%"></div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="chip chip-1"><svg class="icon"><use href="#i-flutter"/></svg>Flutter</div>
+      <div class="chip chip-2"><svg class="icon"><use href="#i-flame"/></svg>Firebase</div>
+      <div class="chip chip-3"><svg class="icon"><use href="#i-api"/></svg>REST API</div>
+      <div class="code"><span class="k">class</span> <span class="t">MyApp</span> <span class="k">extends</span><br>&nbsp;&nbsp;<span class="t">StatelessWidget</span> {<br>&nbsp;&nbsp;<span class="k">build</span>() =&gt; <span class="t">App</span>(<br>&nbsp;&nbsp;&nbsp;&nbsp;title: <span class="s">'Aminikah'</span>,<br>&nbsp;&nbsp;);<br>}</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-copy reveal">
+      <span class="eyebrow">About Us</span>
+      <h2>A technology company focused on mobile apps people enjoy using</h2>
+      <p>Aminikah Tech is a mobile app development and software solutions company. We design and build applications that are modern, easy to use and fast, so an idea becomes a dependable product rather than just a prototype.</p>
+      <p>Our approach is straightforward: understand the goal, design the experience carefully, write clean and maintainable code, and test thoroughly before anything ships. We stay involved after launch, because a good app keeps improving.</p>
+      <p>We are passionate about technology and care about the details, from smooth animations to stable releases, because quality is what users notice and remember.</p>
+    </div>
+    <div class="pillars">
+      <article class="pillar reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></div><h3>Our Approach</h3><p>We start with your goals and users, then plan, design and build in clear, focused steps.</p></article>
+      <article class="pillar reveal" style="--d:.1s"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></div><h3>Commitment to Quality</h3><p>Every screen and feature is reviewed and tested before it reaches your users.</p></article>
+      <article class="pillar reveal" style="--d:.15s"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></div><h3>Passion for Technology</h3><p>We enjoy what we build and keep up with modern tools and best practices.</p></article>
+      <article class="pillar reveal" style="--d:.25s"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></div><h3>Built Around Users</h3><p>Clear, intuitive experiences that feel natural on both Android and iOS.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="soft" id="services">
+  <div class="container">
+    <div class="head center reveal">
+      <span class="eyebrow">Our Services</span>
+      <h2>Everything you need to take an app from idea to the stores</h2>
+      <p>End-to-end mobile development, from the first design to long-term maintenance.</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-flutter"/></svg></div><h3>Flutter App Development</h3><p>Cross-platform apps for Android and iOS from a single codebase, with native-quality performance.</p></article>
+      <article class="card reveal" style="--d:.07s"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></div><h3>Custom Mobile App Development</h3><p>Applications tailored to your requirements, workflows and audience, built to scale with you.</p></article>
+      <article class="card reveal" style="--d:.14s"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg></div><h3>UI/UX Design</h3><p>Clean, modern interfaces and thoughtful user flows that make your app simple and enjoyable to use.</p></article>
+      <article class="card reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-figma"/></svg></div><h3>Figma to Flutter Development</h3><p>Your Figma designs converted into responsive, pixel-accurate Flutter screens and components.</p></article>
+      <article class="card reveal" style="--d:.07s"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-api"/></svg></div><h3>REST API Integration</h3><p>Reliable connections between your app and backend services, with secure and efficient data handling.</p></article>
+      <article class="card reveal" style="--d:.14s"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg></div><h3>Firebase Integration</h3><p>Authentication, cloud database, storage, push notifications and analytics set up correctly.</p></article>
+      <article class="card reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-bug"/></svg></div><h3>Testing, Bug Fixing &amp; Optimization</h3><p>We find and fix issues, improve speed and stability, and make existing apps run smoother.</p></article>
+      <article class="card reveal" style="--d:.07s"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-rocket"/></svg></div><h3>App Store Publishing</h3><p>Preparation and submission of your app to the Google Play Store and the Apple App Store.</p></article>
+      <article class="card reveal" style="--d:.14s"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-life"/></svg></div><h3>Maintenance &amp; Support</h3><p>Updates, improvements and dependable support to keep your app current after launch.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section class="expertise" id="expertise">
+  <div class="container">
+    <div class="head reveal">
+      <span class="eyebrow">Our Expertise</span>
+      <h2>The technologies we work with every day</h2>
+      <p>A focused, modern stack chosen for performance, reliability and a great user experience.</p>
+    </div>
+    <ul class="tech">
+      <li class="wide reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-flutter"/></svg></div><div><h3>Flutter</h3><p>Our core framework for building beautiful, fast, cross-platform applications from one shared codebase.</p></div></li>
+      <li class="reveal" style="--d:.07s"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-dart"/></svg></div><h3>Dart</h3><p>Clean, structured and maintainable Dart code.</p></li>
+      <li class="reveal" style="--d:.14s"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg></div><h3>Firebase</h3><p>Auth, Firestore, storage, messaging and analytics.</p></li>
+      <li class="reveal"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-api"/></svg></div><h3>REST APIs</h3><p>Robust integration with backend services and third-party APIs.</p></li>
+      <li class="reveal" style="--d:.07s"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-android"/></svg></div><h3>Android</h3><p>Apps built and released for the Google Play Store.</p></li>
+      <li class="reveal" style="--d:.14s"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-apple"/></svg></div><h3>iOS</h3><p>Apps built and released for the Apple App Store.</p></li>
+      <li class="reveal" style="--d:.21s"><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></div><h3>Modern UI/UX</h3><p>Responsive layouts, smooth motion and intuitive design.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="container why-grid">
+    <div class="head reveal">
+      <span class="eyebrow">Why Choose Us</span>
+      <h2>Careful work, built to last</h2>
+      <p>We focus on the things that decide whether an app succeeds once real people start using it.</p>
+      <a class="btn btn-primary" href="#contact" style="margin-top:28px">Talk to Us <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <ul class="why-list">
+      <li class="reveal"><span class="num">01</span><div><h3>Quality First</h3><p>Attention to detail at every stage, from design decisions to the final release build.</p></div></li>
+      <li class="reveal"><span class="num">02</span><div><h3>High Performance</h3><p>Fast load times, smooth scrolling and efficient use of device resources.</p></div></li>
+      <li class="reveal"><span class="num">03</span><div><h3>Clean Code</h3><p>Well-structured, readable and maintainable code that is easy to extend later.</p></div></li>
+      <li class="reveal"><span class="num">04</span><div><h3>User-Friendly Experiences</h3><p>Interfaces that are clear and intuitive, so users know what to do without thinking.</p></div></li>
+      <li class="reveal"><span class="num">05</span><div><h3>Reliable Support</h3><p>Clear communication throughout the project and dependable help after launch.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="soft" id="work">
+  <div class="container">
+    <div class="head center reveal">
+      <span class="eyebrow">Our Work</span>
+      <h2>Mobile applications we build</h2>
+      <p>A look at the kinds of mobile products we design and develop for Android and iOS.</p>
+    </div>
+    <div class="work">
+      <article class="project reveal">
+        <div class="shot" style="--a:#2563eb;--b:#0c1d47;--c:#38bdf8" aria-hidden="true"><div class="mini"><div class="mini-screen"><div class="m-head"></div><div class="m-banner"></div><div class="m-grid"><i></i><i></i><i></i><i></i></div></div></div></div>
+        <div class="project-body"><span class="tag">E-Commerce</span><h3>Shopping &amp; Store Apps</h3><p>Product catalogues, carts and order flows with a fast, clean shopping experience.</p></div>
+      </article>
+      <article class="project reveal" style="--d:.08s">
+        <div class="shot" style="--a:#0ea5e9;--b:#13295f;--c:#93c5fd" aria-hidden="true"><div class="mini"><div class="mini-screen"><div class="m-head"></div><div class="m-banner" style="height:40px"></div><div class="m-rows"><i></i><i></i><i></i><i></i></div></div></div></div>
+        <div class="project-body"><span class="tag">Booking</span><h3>Booking &amp; Service Apps</h3><p>Scheduling, listings and requests that connect customers with services in a few taps.</p></div>
+      </article>
+      <article class="project reveal" style="--d:.16s">
+        <div class="shot" style="--a:#1d4ed8;--b:#050d24;--c:#60a5fa" aria-hidden="true"><div class="mini"><div class="mini-screen"><div class="m-head"></div><div class="m-chat"><i></i><i></i><i></i><i></i><i></i></div></div></div></div>
+        <div class="project-body"><span class="tag">Social</span><h3>Chat &amp; Community Apps</h3><p>Real-time messaging, profiles and notifications powered by Firebase.</p></div>
+      </article>
+      <article class="project reveal">
+        <div class="shot" style="--a:#3b82f6;--b:#0b1b3f;--c:#38bdf8" aria-hidden="true"><div class="mini"><div class="mini-screen"><div class="m-head"></div><div class="m-ring"></div><div class="m-rows"><i></i><i></i></div></div></div></div>
+        <div class="project-body"><span class="tag">Lifestyle</span><h3>Health &amp; Productivity Apps</h3><p>Trackers, goals and progress dashboards designed to be used every day.</p></div>
+      </article>
+      <article class="project reveal" style="--d:.08s">
+        <div class="shot" style="--a:#0284c7;--b:#0c1d47;--c:#7dd3fc" aria-hidden="true"><div class="mini"><div class="mini-screen"><div class="m-head"></div><div class="m-grid"><i></i><i></i></div><div class="m-rows"><i></i><i></i><i></i></div></div></div></div>
+        <div class="project-body"><span class="tag">Business</span><h3>Business &amp; Utility Apps</h3><p>Custom tools that connect to your APIs and simplify everyday operations.</p></div>
+      </article>
+      <article class="project reveal" style="--d:.16s">
+        <div class="shot" style="--a:#4f6ef7;--b:#071330;--c:#60a5fa" aria-hidden="true"><div class="mini"><div class="mini-screen"><div class="m-head"></div><div class="m-banner"></div><div class="m-rows"><i></i><i></i><i></i></div></div></div></div>
+        <div class="project-body"><span class="tag">Education</span><h3>Learning &amp; Content Apps</h3><p>Courses, lessons and media delivered in an engaging, easy-to-follow format.</p></div>
+      </article>
+    </div>
+    <p class="work-note reveal">Have an app in mind? <a href="#contact">Tell us about your idea</a> and we will show you how we would build it.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact soft" id="contact">
+  <div class="container">
+    <div class="contact-box reveal">
+      <div>
+        <span class="eyebrow">Contact Us</span>
+        <h2>Let's build your app together</h2>
+        <p>Share your idea, your design or your existing app. Send us an email and we will get back to you to discuss the next steps.</p>
+      </div>
+      <div class="mails">
+        <a class="mail" href="mailto:kamranktk807@gmail.com">
+          <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
+          <span><small>Email us</small><b>kamranktk807@gmail.com</b></span>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+        </a>
+        <a class="mail" href="mailto:adnan.hameed277@gmail.com">
+          <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
+          <span><small>Email us</small><b>adnan.hameed277@gmail.com</b></span>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#home">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 12 4l7 15M8 14.5h8"/></svg></span>
+          <span>Aminikah <span>Tech</span></span>
+        </a>
+        <p>Mobile app development and software solutions. Building digital experiences that matter.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#expertise">Our Expertise</a></li>
+          <li><a href="#why">Why Choose Us</a></li>
+          <li><a href="#work">Our Work</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h3>Services</h3>
+        <ul>
+          <li><a href="#services">Flutter Development</a></li>
+          <li><a href="#services">UI/UX Design</a></li>
+          <li><a href="#services">API &amp; Firebase</a></li>
+          <li><a href="#services">Publishing &amp; Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="mailto:kamranktk807@gmail.com">kamranktk807@gmail.com</a></li>
+          <li><a href="mailto:adnan.hameed277@gmail.com">adnan.hameed277@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>&copy; <span id="year">2026</span> Aminikah Tech. All rights reserved.</span>
+      <a href="#home">Back to top &uarr;</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav'),toggle=document.getElementById('navToggle'),links=document.querySelectorAll('#navLinks a');
+  function onScroll(){nav.classList.toggle('scrolled',window.scrollY>20)}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+  function close(){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false')}
+  toggle.addEventListener('click',function(){var o=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',o)});
+  links.forEach(function(a){a.addEventListener('click',close)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  document.getElementById('year').textContent=new Date().getFullYear();
+
+  var items=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    items.forEach(function(el){io.observe(el)});
+    var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id&&!a.classList.contains('btn'))})}})},{rootMargin:'-45% 0px -50% 0px'});
+    document.querySelectorAll('main section[id]').forEach(function(s){spy.observe(s)});
+  }else{items.forEach(function(el){el.classList.add('in')})}
+})();
+</script>
+</body>
+</html>
